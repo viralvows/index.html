@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Content Partnerships & Pricing | Viral Vows Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #FFFFFF;
+      --pearl:   #f5efe8;
+      --linen:   #efe6dc;
+      --sand:    #d8c7b7;
+      --taupe:   #a39286;
+      --cacao:   #7a6156;
+      --leather: #311c14;
+      --serif:   'Cormorant Garamond', Georgia, serif;
+      --sans:    'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--pearl); color: var(--leather); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+
+    /* ── Nav ─────────────────────────────────────────────────────────────── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 24px 60px; background: transparent; transition: background 0.4s ease, padding 0.4s ease; }
+    nav.scrolled { background: rgba(245,239,232,0.96); backdrop-filter: blur(12px); padding: 16px 60px; border-bottom: 1px solid var(--sand); }
+    .nav-logo { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: 3px; color: var(--white); text-decoration: none; transition: color 0.4s; }
+    nav.scrolled .nav-logo { color: var(--leather); }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--white); }
+    nav.scrolled .nav-links a { color: var(--taupe); }
+    nav.scrolled .nav-links a:hover { color: var(--cacao); }
+    .nav-cta { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; padding: 10px 24px; border: 1px solid rgba(255,255,255,0.4); color: var(--white); transition: all 0.3s; }
+    .nav-cta:hover { background: rgba(255,255,255,0.1); }
+    nav.scrolled .nav-cta { border-color: var(--sand); color: var(--leather); }
+    nav.scrolled .nav-cta:hover { background: var(--linen); }
+
+    /* ── Hamburger ───────────────────────────────────────────────────────── */
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; z-index: 200; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: background 0.3s, transform 0.35s ease, opacity 0.25s ease; transform-origin: center; }
+    nav.scrolled .hamburger span { background: var(--leather); }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--leather); z-index: 150; flex-direction: column; justify-content: center; align-items: center; gap: 8px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu a { font-family: var(--serif); font-size: clamp(26px, 6vw, 40px); font-weight: 300; letter-spacing: 2px; color: rgba(245,239,232,0.75); text-decoration: none; padding: 8px 0; transition: color 0.25s; }
+    .mobile-menu a:hover { color: var(--white); }
+    .mobile-menu-close { position: absolute; top: 24px; right: 24px; background: none; border: none; cursor: pointer; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--taupe); padding: 8px; }
+    .mobile-menu-footer { position: absolute; bottom: 36px; font-family: var(--sans); font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(163,146,134,0.35); }
+
+    /* ── Buttons ─────────────────────────────────────────────────────────── */
+    .btn-primary { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; padding: 18px 44px; background: var(--leather); color: var(--white); border: none; cursor: pointer; transition: background 0.3s, transform 0.2s; display: inline-block; text-align: center; }
+    .btn-primary:hover { background: var(--cacao); transform: translateY(-2px); }
+    .btn-ghost { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; padding: 17px 44px; background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.35); cursor: pointer; transition: border-color 0.3s, color 0.3s, transform 0.2s; display: inline-block; text-align: center; }
+    .btn-ghost:hover { border-color: var(--taupe); color: var(--taupe); transform: translateY(-2px); }
+    .btn-consult { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; padding: 20px; background: var(--leather); color: var(--white); border: none; cursor: pointer; transition: background 0.3s, transform 0.2s; display: block; width: 100%; text-align: center; margin-top: 32px; }
+    .btn-consult:hover { background: var(--cacao); transform: translateY(-2px); }
+    .btn-consult-light { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; padding: 20px; background: var(--white); color: var(--leather); border: none; cursor: pointer; transition: background 0.3s, transform 0.2s; display: block; width: 100%; text-align: center; margin-top: 32px; }
+    .btn-consult-light:hover { background: var(--pearl); transform: translateY(-2px); }
+
+    /* ── Shared Section ──────────────────────────────────────────────────── */
+    section { padding: 110px 60px; }
+    .section-eyebrow { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--taupe); margin-bottom: 16px; display: block; }
+    .section-title { font-family: var(--serif); font-size: clamp(36px, 5vw, 60px); font-weight: 300; line-height: 1.05; color: var(--leather); letter-spacing: -0.5px; }
+    .section-title em { font-style: italic; color: var(--taupe); }
+    .section-divider { width: 60px; height: 1px; background: var(--cacao); margin: 28px 0; }
+    .section-body { font-family: var(--sans); font-size: 14px; font-weight: 300; line-height: 1.9; color: var(--leather); max-width: 580px; opacity: 0.85; }
+
+    /* ── Hero ────────────────────────────────────────────────────────────── */
+    #hero { position: relative; min-height: 72vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--leather); overflow: hidden; padding: 130px 60px 80px; }
+    #hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(122,97,86,0.5) 0%, transparent 70%); z-index: 1; }
+    .hero-bg-text { position: absolute; font-family: var(--serif); font-size: clamp(100px, 18vw, 240px); font-weight: 300; color: rgba(163,146,134,0.05); line-height: 1; user-select: none; z-index: 1; white-space: nowrap; letter-spacing: -4px; }
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+    .hero-eyebrow { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: var(--taupe); margin-bottom: 24px; display: block; }
+    .hero-title { font-family: var(--serif); font-size: clamp(44px, 7vw, 84px); font-weight: 300; line-height: 1; color: var(--white); letter-spacing: -1px; margin-bottom: 24px; }
+    .hero-title em { font-style: italic; color: var(--taupe); }
+    .hero-sub { font-family: var(--serif); font-size: clamp(16px, 2vw, 20px); font-weight: 300; font-style: italic; color: rgba(245,239,232,0.55); line-height: 1.7; max-width: 600px; margin: 0 auto 48px; }
+    .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── All Packages Include ─────────────────────────────────────────── */
+    #foundation { background: var(--linen); }
+    .foundation-header { text-align: center; max-width: 640px; margin: 0 auto 72px; }
+    .foundation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .foundation-item { background: var(--white); padding: 40px 28px; text-align: center; transition: transform 0.3s; }
+    .foundation-item:hover { transform: translateY(-4px); }
+    .foundation-icon { font-family: var(--serif); font-size: 36px; color: var(--sand); margin-bottom: 16px; line-height: 1; }
+    .foundation-title { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--leather); margin-bottom: 10px; line-height: 1.2; }
+    .foundation-desc { font-family: var(--sans); font-size: 11px; font-weight: 300; line-height: 1.8; color: var(--taupe); }
+    .foundation-note { margin-top: 40px; text-align: center; font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--taupe); }
+
+    /* ── Proof ───────────────────────────────────────────────────────────── */
+    #proof { background: var(--pearl); }
+    .proof-header { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+    .proof-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+    .proof-item { background: var(--white); border: 1px solid var(--sand); padding: 28px 20px; text-align: center; }
+    .proof-name { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--leather); margin-bottom: 6px; line-height: 1.2; }
+    .proof-cat { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe); }
+
+    /* ── Packages ────────────────────────────────────────────────────────── */
+    #packages { background: var(--pearl); }
+    .packages-header { text-align: center; max-width: 620px; margin: 0 auto 72px; }
+    .packages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; align-items: start; }
+
+    .pkg-card { position: relative; display: flex; flex-direction: column; }
+    .pkg-card.signature { background: var(--white); border: 1px solid var(--sand); }
+    .pkg-card.editorial { background: var(--leather); }
+    .pkg-card.feature { background: var(--sand); border: 1px solid var(--taupe); }
+    .pkg-card.complete { background: var(--linen); border: 1px solid var(--sand); }
+
+    .pkg-badge {
+      font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      padding: 8px 20px; text-align: center; display: block;
+    }
+    .pkg-badge.popular { background: var(--taupe); color: var(--white); }
+    .pkg-badge.value { background: var(--cacao); color: var(--white); }
+    .pkg-badge.extended { background: var(--cacao); color: var(--white); }
+    .pkg-badge.placeholder { background: transparent; padding: 8px 20px; border-bottom: 1px solid var(--sand); color: transparent; font-size: 9px; }
+
+    .pkg-body { padding: 48px 40px; flex: 1; display: flex; flex-direction: column; }
+
+    .pkg-eyebrow { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+    .pkg-eyebrow.sig { color: var(--taupe); }
+    .pkg-eyebrow.ed { color: rgba(163,146,134,0.6); }
+    .pkg-eyebrow.feat { color: var(--cacao); }
+    .pkg-eyebrow.com { color: var(--taupe); }
+
+    .pkg-name { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 34px); font-weight: 300; line-height: 1.05; margin-bottom: 8px; }
+    .pkg-name.sig { color: var(--leather); }
+    .pkg-name.ed { color: var(--white); }
+    .pkg-name.feat { color: var(--leather); }
+    .pkg-name.com { color: var(--leather); }
+
+    .pkg-tagline { font-family: var(--serif); font-size: 14px; font-style: italic; margin-bottom: 32px; line-height: 1.5; }
+    .pkg-tagline.sig { color: var(--taupe); }
+    .pkg-tagline.ed { color: rgba(163,146,134,0.55); }
+    .pkg-tagline.feat { color: var(--cacao); }
+    .pkg-tagline.com { color: var(--taupe); }
+
+    .pkg-meta { display: flex; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+    .pkg-meta-item { display: flex; flex-direction: column; gap: 3px; }
+    .pkg-meta-label { font-family: var(--sans); font-size: 8px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; }
+    .pkg-meta-label.sig { color: var(--taupe); }
+    .pkg-meta-label.ed { color: rgba(163,146,134,0.5); }
+    .pkg-meta-label.feat { color: var(--cacao); }
+    .pkg-meta-label.com { color: var(--taupe); }
+    .pkg-meta-value { font-family: var(--serif); font-size: 18px; font-weight: 400; }
+    .pkg-meta-value.sig { color: var(--leather); }
+    .pkg-meta-value.ed { color: var(--white); }
+    .pkg-meta-value.feat { color: var(--leather); }
+    .pkg-meta-value.com { color: var(--leather); }
+
+    .pkg-divider { height: 1px; margin-bottom: 28px; }
+    .pkg-divider.sig { background: var(--sand); }
+    .pkg-divider.ed { background: rgba(163,146,134,0.2); }
+    .pkg-divider.feat { background: var(--cacao); opacity: 0.3; }
+    .pkg-divider.com { background: var(--sand); }
+
+    .pkg-includes-label { font-family: var(--sans); font-size: 8px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; }
+    .pkg-includes-label.sig { color: var(--taupe); }
+    .pkg-includes-label.ed { color: rgba(163,146,134,0.5); }
+    .pkg-includes-label.feat { color: var(--cacao); }
+    .pkg-includes-label.com { color: var(--taupe); }
+
+    .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .pkg-list li { display: flex; gap: 12px; align-items: flex-start; }
+    .pkg-list li .check { font-family: var(--serif); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+    .pkg-list li .check.sig { color: var(--cacao); }
+    .pkg-list li .check.ed { color: var(--taupe); }
+    .pkg-list li .check.feat { color: var(--cacao); }
+    .pkg-list li .check.com { color: var(--cacao); }
+    .pkg-list li span { font-family: var(--sans); font-size: 12px; font-weight: 300; line-height: 1.6; }
+    .pkg-list li span.sig { color: var(--leather); opacity: 0.85; }
+    .pkg-list li span.ed { color: rgba(245,239,232,0.65); }
+    .pkg-list li span.feat { color: var(--leather); opacity: 0.85; }
+    .pkg-list li span.com { color: var(--leather); opacity: 0.85; }
+
+    .pkg-price-block { margin-top: 36px; padding-top: 28px; border-top: 1px solid; }
+    .pkg-price-block.sig { border-color: var(--sand); }
+    .pkg-price-block.ed { border-color: rgba(163,146,134,0.2); }
+    .pkg-price-block.feat { border-color: var(--taupe); }
+    .pkg-price-block.com { border-color: var(--sand); }
+
+    .pkg-price { font-family: var(--serif); font-size: clamp(28px, 2.8vw, 40px); font-weight: 300; line-height: 1; margin-bottom: 6px; }
+    .pkg-price.sig { color: var(--leather); }
+    .pkg-price.ed { color: var(--white); }
+    .pkg-price.feat { color: var(--leather); }
+    .pkg-price.com { color: var(--leather); }
+
+    .pkg-price-note { font-family: var(--sans); font-size: 10px; font-weight: 300; line-height: 1.7; }
+    .pkg-price-note.sig { color: var(--taupe); }
+    .pkg-price-note.ed { color: rgba(163,146,134,0.5); }
+    .pkg-price-note.feat { color: var(--cacao); }
+    .pkg-price-note.com { color: var(--taupe); }
+
+    .complete-highlight { background: var(--leather); padding: 20px 40px; display: flex; align-items: center; gap: 12px; }
+    .complete-highlight-icon { font-family: var(--serif); font-size: 18px; color: var(--taupe); }
+    .complete-highlight-text { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 1.5px; color: rgba(245,239,232,0.65); line-height: 1.6; }
+
+    /* ── À La Carte ──────────────────────────────────────────────────────── */
+    #alacarte { background: var(--leather); }
+    #alacarte .section-title { color: var(--white); }
+    #alacarte .section-eyebrow { color: var(--taupe); }
+    #alacarte .section-divider { background: var(--taupe); }
+    .alacarte-header { max-width: 560px; margin-bottom: 64px; }
+    .alacarte-header .section-body { color: rgba(245,239,232,0.6); }
+
+    .alacarte-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 2px; }
+    .alacarte-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(163,146,134,0.1); padding: 36px 32px; transition: background 0.3s, border-color 0.3s; }
+    .alacarte-card:hover { background: rgba(163,146,134,0.08); border-color: rgba(163,146,134,0.25); }
+    .alacarte-name { font-family: var(--serif); font-size: 21px; font-weight: 400; color: var(--white); margin-bottom: 8px; line-height: 1.2; }
+    .alacarte-detail { font-family: var(--sans); font-size: 11px; font-weight: 300; color: rgba(163,146,134,0.55); margin-bottom: 16px; line-height: 1.6; }
+    .alacarte-price { font-family: var(--serif); font-size: 28px; font-weight: 300; color: var(--taupe); line-height: 1; }
+    .alacarte-price-label { font-family: var(--sans); font-size: 9px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(163,146,134,0.4); margin-top: 4px; }
+
+    .alacarte-note { background: rgba(163,146,134,0.06); border: 1px solid rgba(163,146,134,0.12); padding: 28px 36px; text-align: center; }
+    .alacarte-note p { font-family: var(--sans); font-size: 12px; font-weight: 300; color: rgba(245,239,232,0.5); line-height: 1.9; font-style: italic; }
+
+    /* ── Pricing Philosophy ──────────────────────────────────────────────── */
+    #philosophy { background: var(--pearl); }
+    .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+    .philosophy-quote { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 42px); font-weight: 300; font-style: italic; line-height: 1.3; color: var(--leather); position: relative; padding-left: 32px; }
+    .philosophy-quote::before { content: '"'; position: absolute; left: 0; top: -10px; font-family: var(--serif); font-size: 80px; color: var(--sand); line-height: 1; }
+
+    /* ── CTA ─────────────────────────────────────────────────────────────── */
+    #cta { background: var(--leather); text-align: center; padding: 110px 60px; }
+    #cta .section-title { color: var(--white); }
+    #cta .section-eyebrow { color: var(--taupe); }
+    #cta .section-divider { margin: 28px auto; background: var(--taupe); }
+    .cta-sub { font-family: var(--serif); font-size: clamp(18px, 2.5vw, 26px); font-weight: 300; font-style: italic; color: rgba(245,239,232,0.55); max-width: 580px; margin: 0 auto 48px; line-height: 1.7; }
+
+    /* ── Next Steps ─────────────────────────────────────────────────────── */
+    #nextsteps { background: var(--leather); }
+    #nextsteps .section-eyebrow { color: var(--taupe); }
+    #nextsteps .section-title { color: var(--white); }
+    #nextsteps .section-title em { color: var(--taupe); }
+    #nextsteps .section-divider { background: var(--cacao); margin: 28px auto; }
+    #nextsteps .section-body { color: rgba(245,239,232,0.65); max-width: 620px; margin: 0 auto; text-align: center; }
+    .nextsteps-header { text-align: center; margin-bottom: 72px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .step-card { background: rgba(163,146,134,0.08); padding: 44px 32px; border-top: 1px solid rgba(163,146,134,0.15); position: relative; }
+    .step-number { font-family: var(--serif); font-size: 72px; font-weight: 300; font-style: italic; color: rgba(163,146,134,0.15); line-height: 1; margin-bottom: 20px; display: block; }
+    .step-title { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 14px; line-height: 1.2; }
+    .step-body { font-family: var(--sans); font-size: 12px; font-weight: 300; line-height: 1.9; color: rgba(245,239,232,0.6); }
+    .step-body strong { font-weight: 500; color: rgba(245,239,232,0.9); }
+    .step-tag { display: inline-block; font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--taupe); border: 1px solid rgba(163,146,134,0.3); padding: 5px 12px; margin-bottom: 20px; }
+    .deposit-callout { margin-top: 56px; background: rgba(163,146,134,0.1); border: 1px solid rgba(163,146,134,0.2); padding: 40px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .deposit-callout-label { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--taupe); margin-bottom: 10px; display: block; }
+    .deposit-callout-heading { font-family: var(--serif); font-size: clamp(26px, 2.8vw, 38px); font-weight: 300; color: var(--white); line-height: 1.1; }
+    .deposit-callout-heading em { font-style: italic; color: var(--taupe); }
+    .deposit-callout-body { font-family: var(--sans); font-size: 13px; font-weight: 300; line-height: 1.9; color: rgba(245,239,232,0.6); }
+    .deposit-callout-body strong { font-weight: 500; color: rgba(245,239,232,0.9); }
+
+    /* ── Footer ──────────────────────────────────────────────────────────── */
+    footer { background: var(--leather); padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(163,146,134,0.15); flex-wrap: wrap; gap: 12px; }
+    .footer-logo { font-family: var(--serif); font-size: 18px; font-weight: 400; letter-spacing: 3px; color: var(--taupe); }
+    .footer-copy { font-family: var(--sans); font-size: 10px; font-weight: 300; letter-spacing: 1.5px; color: rgba(163,146,134,0.4); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-family: var(--sans); font-size: 9px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(163,146,134,0.5); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--taupe); }
+    .footnote { text-align: center; font-family: var(--sans); font-size: 10px; font-weight: 300; color: var(--taupe); max-width: 640px; margin: 32px auto 0; line-height: 1.8; }
+
+    /* ── Reveal ──────────────────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Responsive ───────────────────────────────────────────────────── */
+    @media (max-width: 1400px) {
+      .packages-grid { grid-template-columns: repeat(2, 1fr); max-width: 900px; margin: 0 auto; }
+    }
+
+    @media (max-width: 1100px) {
+      .packages-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+      .foundation-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-grid { grid-template-columns: repeat(3, 1fr); }
+      .alacarte-grid { grid-template-columns: repeat(2, 1fr); }
+      .philosophy-grid { grid-template-columns: 1fr; gap: 48px; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .deposit-callout { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    @media (max-width: 1024px) {
+      nav { padding: 20px 32px; }
+      nav.scrolled { padding: 14px 32px; }
+      section { padding: 80px 32px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      section { padding: 64px 24px; }
+      #hero { padding: 110px 24px 72px; min-height: 65vh; }
+      .foundation-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .alacarte-grid { grid-template-columns: 1fr; }
+      .packages-grid { max-width: 100%; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .deposit-callout { padding: 32px 24px; }
+      .pkg-body { padding: 36px 28px; }
+      .complete-highlight { padding: 16px 28px; }
+      .cta-group { flex-direction: column; align-items: center; }
+      .cta-group .btn-primary, .cta-group .btn-ghost { width: 100%; max-width: 320px; }
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 18px 20px; }
+      nav.scrolled { padding: 12px 20px; }
+      section { padding: 52px 20px; }
+      #hero { padding: 90px 20px 60px; }
+      .foundation-grid { grid-template-columns: 1fr 1fr; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .pkg-body { padding: 32px 24px; }
+      .pkg-meta { gap: 16px; }
+      .alacarte-card { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-menu-close" id="menuClose">CLOSE ✕</button>
+    <a href="#foundation">What's Included</a>
+    <a href="#packages">Packages</a>
+    <a href="#alacarte">Add-Ons</a>
+    <a href="#cta">Book a Call</a>
+    <span class="mobile-menu-footer">VIRAL VOWS CO.</span>
+  </div>
+
+  <!-- Nav -->
+  <nav id="navbar">
+    <a href="https://viral-vows.com" class="nav-logo">VIRAL VOWS CO.</a>
+    <ul class="nav-links">
+      <li><a href="#foundation">What's Included</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#alacarte">Add-Ons</a></li>
+      <li><a href="#cta" class="nav-cta">Book a Call</a></li>
+    </ul>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg-text">PARTNERSHIP</div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Vendor Content Partnerships & Pricing</span>
+      <h1 class="hero-title">
+        Content That<br><em>Grows Your Business</em>
+      </h1>
+      <p class="hero-sub">
+        From single-event coverage to ongoing content partnerships — social-ready content built to bring your brand new leads, new bookings, and real visibility.
+      </p>
+      <div class="cta-group">
+        <a href="#packages" class="btn-primary">View Packages</a>
+        <a href="https://viral-vows.com" class="btn-ghost">See My Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foundation — Every Package Includes -->
+  <section id="foundation">
+    <div class="foundation-header reveal">
+      <span class="section-eyebrow">Every Package Includes</span>
+      <h2 class="section-title">The Same <em>Foundation</em></h2>
+      <div class="section-divider" style="margin: 28px auto;"></div>
+      <p class="section-body" style="margin: 0 auto; text-align: center;">
+        No matter which package you choose, every Viral Vows partnership includes the same foundation of strategy, professionalism, and content built to perform.
+      </p>
+    </div>
+    <div class="foundation-grid">
+      <div class="foundation-item reveal reveal-delay-1">
+        <div class="foundation-icon">◇</div>
+        <h3 class="foundation-title">Pre-Shoot Strategy Call</h3>
+        <p class="foundation-desc">Before we shoot, we align on your brand voice, goals, and the story you want told.</p>
+      </div>
+      <div class="foundation-item reveal reveal-delay-1">
+        <div class="foundation-icon">◇</div>
+        <h3 class="foundation-title">Real-Time On-Site Capture</h3>
+        <p class="foundation-desc">Every candid, high-energy moment captured as it happens — nothing staged.</p>
+      </div>
+      <div class="foundation-item reveal reveal-delay-2">
+        <div class="foundation-icon">◇</div>
+        <h3 class="foundation-title">Personal Content Gallery</h3>
+        <p class="foundation-desc">All raw and edited content delivered to a private gallery link.</p>
+      </div>
+      <div class="foundation-item reveal reveal-delay-2">
+        <div class="foundation-icon">◇</div>
+        <h3 class="foundation-title">Social-Ready Formats</h3>
+        <p class="foundation-desc">Optimized for Instagram Reels, TikTok, and Facebook — ready to post.</p>
+      </div>
+    </div>
+    <p class="foundation-note reveal">Every partnership includes the same foundation of care — no hidden fees, no surprises.</p>
+  </section>
+
+  <!-- Proof -->
+  <section id="proof">
+    <div class="proof-header reveal">
+      <span class="section-eyebrow">Trusted By</span>
+      <h2 class="section-title">Proven With <em>Vendors Like You</em></h2>
+      <div class="section-divider" style="margin: 28px auto;"></div>
+      <p class="section-body" style="margin: 0 auto; text-align: center;">
+        Content built for real wedding and event brands — the kind of partnerships that turn a single collaboration into new inquiries.
+      </p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-item reveal reveal-delay-1">
+        <div class="proof-name">Cescaphe</div>
+        <div class="proof-cat">Luxury Venue Group</div>
+      </div>
+      <div class="proof-item reveal reveal-delay-1">
+        <div class="proof-name">Longwood Gardens</div>
+        <div class="proof-cat">Event Destination</div>
+      </div>
+      <div class="proof-item reveal reveal-delay-2">
+        <div class="proof-name">Denise Marie Photography</div>
+        <div class="proof-cat">Wedding Photography</div>
+      </div>
+      <div class="proof-item reveal reveal-delay-2">
+        <div class="proof-name">On It Productions</div>
+        <div class="proof-cat">Event Production</div>
+      </div>
+      <div class="proof-item reveal reveal-delay-3">
+        <div class="proof-name">Sax on It</div>
+        <div class="proof-cat">Live Entertainment</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages">
+    <div class="packages-header reveal">
+      <span class="section-eyebrow">The Packages</span>
+      <h2 class="section-title">Choose Your <em>Partnership</em></h2>
+      <div class="section-divider" style="margin: 28px auto;"></div>
+      <p class="section-body" style="margin: 0 auto; text-align: center;">
+        Four ways to work together — from a single event to an ongoing content partnership. Pricing starts at the rates below; your final total reflects scope and any add-ons.
+      </p>
+    </div>
+
+    <div class="packages-grid">
+
+      <!-- The Spotlight -->
+      <div class="pkg-card signature reveal reveal-delay-1">
+        <span class="pkg-badge placeholder">—</span>
+        <div class="pkg-body">
+          <span class="pkg-eyebrow sig">Package 01</span>
+          <h2 class="pkg-name sig">The Spotlight</h2>
+          <p class="pkg-tagline sig">For a single event or moment, captured with intention and turned into content that performs.</p>
+          <div class="pkg-meta">
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label sig">Coverage</span>
+              <span class="pkg-meta-value sig">4 hrs</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label sig">Creators</span>
+              <span class="pkg-meta-value sig">1</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label sig">Videos</span>
+              <span class="pkg-meta-value sig">3</span>
+            </div>
+          </div>
+          <div class="pkg-divider sig"></div>
+          <span class="pkg-includes-label sig">What's Included</span>
+          <ul class="pkg-list">
+            <li><span class="check sig">✦</span><span class="sig">4 hours of on-site content coverage</span></li>
+            <li><span class="check sig">✦</span><span class="sig">Pre-shoot strategy call</span></li>
+            <li><span class="check sig">✦</span><span class="sig">3 customizable, social-ready edited videos</span></li>
+            <li><span class="check sig">✦</span><span class="sig">Full raw content uploaded to a personal gallery</span></li>
+            <li><span class="check sig">✦</span><span class="sig">48-hour digital content delivery</span></li>
+          </ul>
+          <div class="pkg-price-block sig">
+            <div class="pkg-price sig">$1,200</div>
+            <p class="pkg-price-note sig">Starting investment · Final total based on event scope & add-ons</p>
+            <a href="mailto:viralvowss@gmail.com?subject=The Spotlight Package Inquiry" class="btn-consult">Book This Package</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Signature Partnership -->
+      <div class="pkg-card editorial reveal reveal-delay-2">
+        <span class="pkg-badge popular">⭐ Most Popular</span>
+        <div class="pkg-body">
+          <span class="pkg-eyebrow ed">Package 02</span>
+          <h2 class="pkg-name ed">The Signature Partnership</h2>
+          <p class="pkg-tagline ed">The full event experience — every angle, every detail, built to fuel your feed for weeks.</p>
+          <div class="pkg-meta">
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label ed">Coverage</span>
+              <span class="pkg-meta-value ed">6 hrs</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label ed">Creators</span>
+              <span class="pkg-meta-value ed">1</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label ed">Videos</span>
+              <span class="pkg-meta-value ed">5</span>
+            </div>
+          </div>
+          <div class="pkg-divider ed"></div>
+          <span class="pkg-includes-label ed">What's Included</span>
+          <ul class="pkg-list">
+            <li><span class="check ed">✦</span><span class="ed">6 hours of on-site content coverage</span></li>
+            <li><span class="check ed">✦</span><span class="ed">Pre-shoot strategy call + platform planning</span></li>
+            <li><span class="check ed">✦</span><span class="ed">5 customizable, social-ready edited videos</span></li>
+            <li><span class="check ed">✦</span><span class="ed">3-part Instagram Story series, posted live day-of</span></li>
+            <li><span class="check ed">✦</span><span class="ed">Full raw content uploaded to a personal gallery</span></li>
+            <li><span class="check ed">✦</span><span class="ed">48-hour digital content delivery</span></li>
+          </ul>
+          <div class="pkg-price-block ed">
+            <div class="pkg-price ed">$1,800</div>
+            <p class="pkg-price-note ed">Starting investment · Final total based on event scope & add-ons</p>
+            <a href="mailto:viralvowss@gmail.com?subject=The Signature Partnership Inquiry" class="btn-consult-light">Book This Package</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Feature -->
+      <div class="pkg-card feature reveal reveal-delay-3">
+        <span class="pkg-badge extended">◆ Extended Coverage</span>
+        <div class="pkg-body">
+          <span class="pkg-eyebrow feat">Package 03</span>
+          <h2 class="pkg-name feat">The Feature</h2>
+          <p class="pkg-tagline feat">For vendors who want deep, full-day coverage — every moment, every angle, told in full.</p>
+          <div class="pkg-meta">
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label feat">Coverage</span>
+              <span class="pkg-meta-value feat">8 hrs</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label feat">Creators</span>
+              <span class="pkg-meta-value feat">1</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label feat">Videos</span>
+              <span class="pkg-meta-value feat">7</span>
+            </div>
+          </div>
+          <div class="pkg-divider feat"></div>
+          <span class="pkg-includes-label feat">What's Included</span>
+          <ul class="pkg-list">
+            <li><span class="check feat">✦</span><span class="feat">8 hours of on-site content coverage</span></li>
+            <li><span class="check feat">✦</span><span class="feat">Pre-shoot strategy call + platform planning</span></li>
+            <li><span class="check feat">✦</span><span class="feat">7 customizable, social-ready edited videos</span></li>
+            <li><span class="check feat">✦</span><span class="feat">3-part Instagram Story series, posted live day-of</span></li>
+            <li><span class="check feat">✦</span><span class="feat">Full raw content uploaded to a personal gallery</span></li>
+            <li><span class="check feat">✦</span><span class="feat">48-hour digital content delivery</span></li>
+          </ul>
+          <div class="pkg-price-block feat">
+            <div class="pkg-price feat">$2,200</div>
+            <p class="pkg-price-note feat">Starting investment · $275/hr — a discounted rate for extended coverage</p>
+            <a href="mailto:viralvowss@gmail.com?subject=The Feature Package Inquiry" class="btn-consult">Book This Package</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Growth Partnership -->
+      <div class="pkg-card complete reveal reveal-delay-4">
+        <span class="pkg-badge value">✦ Ongoing Partnership</span>
+        <div class="pkg-body">
+          <span class="pkg-eyebrow com">Package 04 — Monthly Retainer</span>
+          <h2 class="pkg-name com">The Growth Partnership</h2>
+          <p class="pkg-tagline com">For vendors who want a real content strategy — not just footage from one event.</p>
+          <div class="pkg-meta">
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label com">Content Days</span>
+              <span class="pkg-meta-value com">1/mo</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label com">Videos</span>
+              <span class="pkg-meta-value com">6/mo</span>
+            </div>
+            <div class="pkg-meta-item">
+              <span class="pkg-meta-label com">Term</span>
+              <span class="pkg-meta-value com">3 mo. min</span>
+            </div>
+          </div>
+          <div class="pkg-divider com"></div>
+          <span class="pkg-includes-label com">What's Included</span>
+          <ul class="pkg-list">
+            <li><span class="check com">✦</span><span class="com">1 event or content day per month (up to 6 hrs)</span></li>
+            <li><span class="check com">✦</span><span class="com">6 edited, social-ready videos monthly</span></li>
+            <li><span class="check com">✦</span><span class="com">Monthly content calendar & strategy session</span></li>
+            <li><span class="check com">✦</span><span class="com">Posting & light community management on your channels</span></li>
+            <li><span class="check com">✦</span><span class="com">Monthly performance review & optimization</span></li>
+            <li><span class="check com">✦</span><span class="com">Priority scheduling over one-off bookings</span></li>
+          </ul>
+          <div class="pkg-price-block com">
+            <div class="pkg-price com">$2,800<span style="font-size:16px;">/mo</span></div>
+            <p class="pkg-price-note com">3-month minimum · Billed monthly</p>
+            <a href="mailto:viralvowss@gmail.com?subject=The Growth Partnership Inquiry" class="btn-consult">Start a Partnership</a>
+          </div>
+        </div>
+        <div class="complete-highlight">
+          <span class="complete-highlight-icon">✦</span>
+          <p class="complete-highlight-text">Most vendors in this space only offer one-off hourly bookings. The Growth Partnership is the only option built for vendors who want ongoing strategy, not just a folder of clips.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- À La Carte -->
+  <section id="alacarte">
+    <div class="alacarte-header reveal">
+      <span class="section-eyebrow">Customize Your Partnership</span>
+      <h2 class="section-title" style="color: var(--white);">À La Carte <em style="color: var(--taupe);">Add-Ons</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-body">Add any of the following to The Spotlight, The Signature Partnership, or The Feature — or build a custom scope entirely your own. All add-on pricing below is exact and flat rate.</p>
+    </div>
+
+    <div class="alacarte-grid">
+      <div class="alacarte-card reveal reveal-delay-1">
+        <h3 class="alacarte-name">Additional Coverage Hours</h3>
+        <p class="alacarte-detail">Need more time on-site? Add extra coverage hours to any package.</p>
+        <div class="alacarte-price">$250</div>
+        <div class="alacarte-price-label">Per Hour</div>
+      </div>
+      <div class="alacarte-card reveal reveal-delay-1">
+        <h3 class="alacarte-name">Additional Edited Videos</h3>
+        <p class="alacarte-detail">Add more social-ready edited videos beyond what's included in your package.</p>
+        <div class="alacarte-price">$125</div>
+        <div class="alacarte-price-label">Per Video</div>
+      </div>
+      <div class="alacarte-card reveal reveal-delay-2">
+        <h3 class="alacarte-name">Live IG Story Coverage</h3>
+        <p class="alacarte-detail">Real-time Instagram Story coverage posted live to your account, day-of.</p>
+        <div class="alacarte-price">$150</div>
+        <div class="alacarte-price-label">Flat Rate</div>
+      </div>
+      <div class="alacarte-card reveal reveal-delay-2">
+        <h3 class="alacarte-name">Second Content Creator</h3>
+        <p class="alacarte-detail">Add a second creator to any package — double the coverage, double the angles.</p>
+        <div class="alacarte-price">+$750</div>
+        <div class="alacarte-price-label">Add to Any Package</div>
+      </div>
+      <div class="alacarte-card reveal reveal-delay-3">
+        <h3 class="alacarte-name">Content Audit & Strategy Session</h3>
+        <p class="alacarte-detail">A standalone 60-minute session auditing your current social presence with a clear action plan — no shoot required.</p>
+        <div class="alacarte-price">$350</div>
+        <div class="alacarte-price-label">Flat Rate</div>
+      </div>
+      <div class="alacarte-card reveal reveal-delay-3">
+        <h3 class="alacarte-name">Rush / Same-Day Delivery</h3>
+        <p class="alacarte-detail">Need content before 48 hours? Same-day delivery is available for select events.</p>
+        <div class="alacarte-price">Inquire</div>
+        <div class="alacarte-price-label">Based on Availability</div>
+      </div>
+    </div>
+
+    <div class="alacarte-note reveal">
+      <p>Add-on pricing is exact and flat rate. Package starting investments vary based on event scope and the add-ons selected. Mileage fees apply for events 30+ miles round-trip from Philadelphia, PA; additional travel fees apply for events 100+ miles round-trip.</p>
+    </div>
+  </section>
+
+  <!-- Next Steps -->
+  <section id="nextsteps">
+    <div class="nextsteps-header reveal">
+      <span class="section-eyebrow">After Your Strategy Call</span>
+      <h2 class="section-title">Your Next <em>Steps</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-body">Here's exactly what happens after we've talked through your brand and you're ready to move forward.</p>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card reveal reveal-delay-1">
+        <span class="step-tag">Step 01</span>
+        <span class="step-number">01</span>
+        <h3 class="step-title">Strategy Call</h3>
+        <p class="step-body">We talk through your brand, your event, and the content that will actually move your business forward. I'll recommend the package that fits — no pressure.</p>
+      </div>
+
+      <div class="step-card reveal reveal-delay-2">
+        <span class="step-tag">Step 02</span>
+        <span class="step-number">02</span>
+        <h3 class="step-title">Finalize Your Package</h3>
+        <p class="step-body">Once you've chosen a package, we'll confirm every detail — coverage, deliverables, dates, and any add-ons — before we move forward.</p>
+      </div>
+
+      <div class="step-card reveal reveal-delay-3">
+        <span class="step-tag">Step 03</span>
+        <span class="step-number">03</span>
+        <h3 class="step-title">Review & Sign Agreement</h3>
+        <p class="step-body">You'll receive an agreement outlining the full scope of work, deliverables, and timeline — so you always know exactly what to expect.</p>
+      </div>
+
+      <div class="step-card reveal reveal-delay-3">
+        <span class="step-tag">Step 04</span>
+        <span class="step-number">04</span>
+        <h3 class="step-title">Secure Your Date</h3>
+        <p class="step-body">A <strong>50% deposit</strong> reserves one-off packages, with the balance due before your event. Growth Partnerships begin with the <strong>first month's investment</strong> at signing.</p>
+      </div>
+
+    </div>
+
+    <div class="deposit-callout reveal">
+      <div>
+        <span class="deposit-callout-label">Deposit & Payment Policy</span>
+        <h3 class="deposit-callout-heading">50% to Reserve<br><em>Your Date</em></h3>
+      </div>
+      <div>
+        <p class="deposit-callout-body">
+          A <strong>50% deposit is required at signing</strong> to reserve your date for The Spotlight or The Signature Partnership. Your remaining balance is due before your event.<br><br>
+          Growth Partnership retainers begin with the <strong>first month's investment due at signing</strong>, then bill monthly for the remainder of the term.<br><br>
+          Questions about payment options? Just ask — I'm always happy to work with you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section id="philosophy">
+    <div class="philosophy-grid">
+      <div class="reveal">
+        <span class="section-eyebrow">The Approach</span>
+        <h2 class="section-title">Pricing Built Around<br><em>Real Business Value</em></h2>
+        <div class="section-divider"></div>
+        <p class="section-body">Package pricing reflects a starting investment — your final total depends on event scope, deliverables, and any add-ons you select. All add-on pricing is flat rate, so there are no surprises.</p>
+        <br>
+        <p class="section-body">To reserve a one-off package, a deposit is required at booking. Growth Partnerships begin with the first month's investment at signing. Questions before you're ready to start? Just reach out.</p>
+        <br>
+        <a href="mailto:viralvowss@gmail.com?subject=Ready to Start — Viral Vows Co." class="btn-primary" style="margin-top: 12px; display: inline-block;">Book a Strategy Call</a>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="philosophy-quote">
+          The right price isn't the one that matches everyone else's rate card — it's the one that reflects what your content is actually worth to your business.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="reveal">
+      <span class="section-eyebrow">Let's Build Together</span>
+      <h2 class="section-title">Ready to Turn Events<br>Into Content That <em>Works?</em></h2>
+      <div class="section-divider"></div>
+      <p class="cta-sub">Whether it's one event or an ongoing partnership, let's build content that grows your business — not just fills a feed.</p>
+      <div class="cta-group">
+        <a href="mailto:viralvowss@gmail.com?subject=Vendor Partnership Inquiry — Viral Vows Co." class="btn-primary">Book a Strategy Call</a>
+        <a href="https://viral-vows.com" class="btn-ghost">See My Work</a>
+      </div>
+      <p style="font-family: var(--sans); font-size: 11px; font-weight: 300; color: rgba(163,146,134,0.45); margin-top: 36px; letter-spacing: 1px;">viralvowss@gmail.com &nbsp;·&nbsp; viral-vows.com &nbsp;·&nbsp; @viral_vows</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-logo">VIRAL VOWS CO.</span>
+    <span class="footer-copy">© 2026 Viral Vows Co. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="https://viral-vows.com" target="_blank">viral-vows.com ↗</a>
+      <a href="https://viralvows.github.io/Pricing-Guide/" target="_blank">Couples Pricing ↗</a>
+      <a href="mailto:viralvowss@gmail.com">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu   = document.getElementById('mobileMenu');
+    const menuClose    = document.getElementById('menuClose');
+    function openMenu()  { mobileMenu.classList.add('open'); hamburgerBtn.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeMenu() { mobileMenu.classList.remove('open'); hamburgerBtn.classList.remove('open'); document.body.style.overflow = ''; }
+    hamburgerBtn.addEventListener('click', () => mobileMenu.classList.contains('open') ? closeMenu() : openMenu());
+    menuClose.addEventListener('click', closeMenu);
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMenu));
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
